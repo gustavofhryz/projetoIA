@@ -1,45 +1,87 @@
 # MetasBot - Agente Financeiro Inteligente com IA Generativa
 
-# projetoIA
+Agente financeiro com IA Generativa focado em antecipar necessidades, personalizar objetivos financeiros, realizar cálculos precisos e monitorar orçamentos. Todo o processamento de linguagem é feito **localmente**, usando o [Ollama](https://ollama.com), sem necessidade de chave de API ou conexão com serviços pagos.
 
-Agente financeiro com IA Generativa que vai além de responder perguntas: antecipa necessidades, personaliza objetivos, calcula valores e monitora o orçamento.
+## 🎯 Contexto e Estrutura
 
-## 🎯 Contexto do Projeto
+O projeto simula um assistente proativo que usa IA para planejar metas de curto, médio e longo prazo, como casa própria, reserva de emergência e quitação de dívidas.
 
-Os assistentes virtuais no setor financeiro estão evoluindo de simples chatbots reativos para agentes inteligentes e proativos. Este projeto concretiza a criação de um agente que utiliza IA Generativa para:
-
-- **Antecipar necessidades** de poupança e planejamento em vez de apenas responder perguntas.
-- **Personalizar objetivos** de curto, médio e longo prazo (como casa, reserva de emergência e quitação de dívidas) com base no perfil do utilizador.
-- **Realizar cálculos matemáticos precisos** de quanto dinheiro é necessário poupar por mês.
-- **Garantir monitoramento, alertas de progresso e ajustes de rota** quando os gastos excedem o planejado.
-- **Garantir segurança e confiabilidade** (estratégias anti-alucinação e restrição de escopo).
-
-## 📂 Estrutura do Repositório
+**Estrutura de pastas:**
 
 ```
-projetoA/
-├── assets/          # Imagens da aplicação e evidências dos testes executados
+projetoIA/
+├── assets/          # Imagens da aplicação e evidências dos testes
 ├── data/            # Dados simulados (histórico, perfil, produtos e transações)
-├── docs/            # Documentação completa do projeto
-│   ├── 01-documentacao-agente.md
-│   ├── 02-base-conhecimento.md
-│   ├── 03-prompts.md
-│   ├── 04-metricas.md
-│   └── 05-pitch.md
+├── docs/            # Documentação detalhada (agente, base de conhecimento, prompts, métricas e pitch)
 ├── examples/        # Exemplos de referência da DIO
-├── src/             # Código-fonte da aplicação (Streamlit / LLM)
-│   ├── app.py       # Aplicação principal (interface Streamlit)
-│   ├── agente.py    # Lógica do agente
-│   ├── config.py    # Configurações (chaves de API, etc.)
-│   └── requirements.txt  # Dependências
-└── README.md        # Documentação principal do projeto
+├── src/             # Código-fonte da aplicação
+│   ├── app.py           # Interface Streamlit
+│   └── requirements.txt # Dependências
+└── README.md
 ```
 
 ## ✅ Pré-requisitos
 
 - **Python 3.10 ou superior** (verifique com `python --version`)
 - **Git** (para clonar o repositório)
-- **Chave de API** do provedor de LLM utilizado pelo projeto (por exemplo, OpenAI)
+- **Ollama** instalado e em execução (veja a seção abaixo)
+- **Memória RAM**: recomendado 8 GB ou mais para o modelo `llama3.2`
+- **Espaço em disco**: cerca de 2 GB livres para o modelo
+
+## 🧠 Instalando o Ollama e o Modelo (o "cérebro")
+
+O MetasBot depende de dois componentes separados:
+
+| Componente | O que é | Onde fica |
+|---|---|---|
+| **Servidor Ollama** | Programa que roda em segundo plano e responde requisições em `http://localhost:11434` | Pasta de instalação do programa |
+| **Modelo (`llama3.2`)** | Os arquivos de pesos da IA, que são o "cérebro" que de fato gera as respostas | `~/.ollama/models` (Linux/macOS) ou `C:\Users\<seu_usuario>\.ollama\models` (Windows) |
+
+### Passo 1: Instalar o servidor Ollama
+
+**Windows:** baixe o instalador em [ollama.com/download](https://ollama.com/download), execute-o e siga as instruções.
+
+**macOS:** baixe o aplicativo em [ollama.com/download](https://ollama.com/download) ou use o Homebrew:
+```bash
+brew install ollama
+```
+
+**Linux:** execute o script oficial:
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+Confirme a instalação:
+```bash
+ollama --version
+```
+
+### Passo 2: Iniciar o servidor (se necessário)
+
+Em geral, o Ollama já inicia em segundo plano após a instalação. Para iniciá-lo manualmente:
+```bash
+ollama serve
+```
+
+> Se aparecer a mensagem `address already in use`, o servidor já está em execução. Isso não é um erro.
+
+### Passo 3: Baixar o modelo (o "cérebro")
+
+```bash
+ollama pull llama3.2
+```
+
+O download tem cerca de 2 GB e pode levar alguns minutos. Ao terminar, verifique se o modelo está disponível:
+```bash
+ollama list
+```
+
+Você deve ver `llama3.2` na lista. Para testar se o modelo responde, execute:
+```bash
+ollama run llama3.2 "Olá, você está funcionando?"
+```
+
+Para sair do chat de teste, digite `/bye`.
 
 ## 🚀 Como Executar
 
@@ -50,7 +92,7 @@ git clone https://github.com/gustavofhryz/projetoIA.git
 cd projetoIA
 ```
 
-### 2. Criar e ativar um ambiente virtual
+### 2. Criar e ativar o ambiente virtual
 
 **Windows (PowerShell):**
 ```powershell
@@ -67,69 +109,50 @@ source .venv/bin/activate
 ### 3. Instalar as dependências
 
 ```bash
-pip install -r src/requirements.txt
+python -m pip install streamlit pandas requests
 ```
 
-As dependências principais são `streamlit`, `openai` e `python-dotenv`.
+### 4. Executar a aplicação
 
-### 4. Configurar as variáveis de ambiente
-
-Crie um arquivo `.env` na **raiz do projeto** (nunca o envie para o GitHub) com a sua chave de API:
-
-```env
-OPENAI_API_KEY=sua_chave_aqui
-```
-
-> Ajuste o nome da variável caso o `src/config.py` utilize outro nome.
-
-Adicione `.env` e `.venv/` ao `.gitignore` para evitar que credenciais e o ambiente virtual sejam versionados.
-
-### 5. Executar a aplicação
-
-A partir da raiz do projeto:
-
-```bash
-streamlit run src/app.py
-```
-
-Alternativamente:
+Com o Ollama em execução e o modelo baixado, a partir da raiz do projeto:
 
 ```bash
 python -m streamlit run src/app.py
 ```
 
-A aplicação abrirá automaticamente no navegador em `http://localhost:8501`. Se não abrir, acesse esse endereço manualmente.
+Acesse `http://localhost:8501` no navegador.
 
-## 🧪 Testes e Evidências
+> **Nota:** a aplicação se conecta ao Ollama em `http://localhost:11434`, endereço padrão do servidor. Se você alterar o modelo ou a porta, ajuste também o código de conexão em `src/app.py`.
 
-Os resultados dos testes executados e as capturas de tela ficam na pasta `assets/`. A documentação de métricas de qualidade está em `docs/04-metricas.md`.
+### Usar APIs em nuvem (opcional)
 
-## 📚 Documentação
+Também é possível usar provedores em nuvem, como OpenAI ou Groq, editando as variáveis de ambiente e o código de conexão. Nesse caso, crie um arquivo `.env` na raiz do projeto com a chave correspondente e **nunca o envie ao GitHub**. Adicione `.env` e `.venv/` ao `.gitignore`.
 
-| Arquivo | Conteúdo |
-|---|---|
-| `docs/01-documentacao-agente.md` | Descrição completa do agente |
-| `docs/02-base-conhecimento.md` | Base de conhecimento utilizada pelo agente |
-| `docs/03-prompts.md` | Prompts do sistema e exemplos de interação |
-| `docs/04-metricas.md` | Métricas de avaliação |
-| `docs/05-pitch.md` | Apresentação do projeto |
+## 📚 Documentação e Testes
 
-## 🛡️ Segurança e Limitações
+- **Documentação:** guias detalhados sobre o agente, base de conhecimento, prompts, métricas e pitch estão em `docs/`.
+- **Testes:** as evidências visuais de execução ficam em `assets/`.
 
-- O agente é um **auxílio ao planejamento financeiro** e não substitui a orientação de um profissional certificado.
-- Os dados em `data/` são **simulados**; não utilize informações financeiras reais sem antes revisar a privacidade.
-- Respostas geradas por IA podem conter imprecisões. Os cálculos devem ser conferidos antes de decisões importantes.
+## 🛡️ Avisos e Limitações
+
+- O MetasBot é um **auxílio ao planejamento financeiro** e **não substitui a consultoria** de um profissional certificado.
+- Os dados em `data/` são **simulados**. Não utilize informações financeiras reais sem revisar antes a privacidade.
+- Respostas geradas por IA podem conter imprecisões. Confira os cálculos antes de tomar decisões importantes.
+- Modelos menores, como o `llama3.2`, podem ser menos precisos que modelos em nuvem em cálculos complexos.
 
 ## 🛠️ Solução de Problemas
 
-- **`ModuleNotFoundError`**: confirme que o ambiente virtual está ativado e que `pip install -r src/requirements.txt` foi executado.
-- **Erro de autenticação na API**: verifique se o arquivo `.env` está na raiz do projeto e se a chave está correta.
-- **`streamlit: command not found`**: use `python -m streamlit run src/app.py`.
-- **Porta 8501 em uso**: execute `streamlit run src/app.py --server.port 8502`.
+- **`connection refused` ou erro ao conectar em `localhost:11434`:** o servidor Ollama não está em execução. Inicie-o com `ollama serve` ou abra o aplicativo Ollama.
+- **`model 'llama3.2' not found`:** o modelo não foi baixado. Execute `ollama pull llama3.2` e confira com `ollama list`.
+- **`ollama: command not found`:** reinicie o terminal após a instalação. No Windows, verifique se o Ollama está no PATH.
+- **Respostas muito lentas:** o modelo exige memória RAM. Feche outros programas pesados ou use um computador com mais memória.
+- **`ModuleNotFoundError`:** confirme que o ambiente virtual está ativado e que as dependências foram instaladas.
+- **`streamlit: command not found`:** use `python -m streamlit run src/app.py`.
+- **Porta 8501 em uso:** execute `python -m streamlit run src/app.py --server.port 8502`.
 
 ## 📄 Licença
 
-Projeto desenvolvido como parte de estudos em IA. Defina uma licença caso pretenda reutilizar ou distribuir o código.
+Projeto desenvolvido por Gustavo como projeto prático para o bootcamp de Inteligência Artificial da DIO (Digital Innovation One).
 
 MetasBot Em Funcionamento:
 

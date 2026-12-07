@@ -150,7 +150,7 @@ Também é possível usar provedores em nuvem, como OpenAI ou Groq, editando as 
 - **`streamlit: command not found`:** use `python -m streamlit run src/app.py`.
 - **Porta 8501 em uso:** execute `python -m streamlit run src/app.py --server.port 8502`.
 
-MetasBot Em Funcionamento:
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <img width="669" height="521" alt="Teste 2a" src="https://github.com/user-attachments/assets/9b9d5d8b-1b52-4d01-b021-fcf1efd7ccb1" />
 

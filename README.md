@@ -150,10 +150,6 @@ Também é possível usar provedores em nuvem, como OpenAI ou Groq, editando as 
 - **`streamlit: command not found`:** use `python -m streamlit run src/app.py`.
 - **Porta 8501 em uso:** execute `python -m streamlit run src/app.py --server.port 8502`.
 
-## 📄 Licença
-
-Projeto desenvolvido por Gustavo como projeto prático para o bootcamp de Inteligência Artificial da DIO (Digital Innovation One).
-
 MetasBot Em Funcionamento:
 
 <img width="669" height="521" alt="Teste 2a" src="https://github.com/user-attachments/assets/9b9d5d8b-1b52-4d01-b021-fcf1efd7ccb1" />
@@ -168,6 +164,7 @@ MetasBot Em Funcionamento:
 
 <img width="674" height="681" alt="Teste 4" src="https://github.com/user-attachments/assets/60c2e49b-e12f-468c-8c25-69d50807ffc0" />
 
+## 📄 Licença
 
 Desenvolvido por Gustavo como projeto prático para o bootcamp de Inteligência Artificial da DIO (Digital Innovation One).
 

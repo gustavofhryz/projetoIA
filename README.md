@@ -152,7 +152,17 @@ Também é possível usar provedores em nuvem, como OpenAI ou Groq, editando as 
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+<img width="856" height="934" alt="MetasBot" src="https://github.com/user-attachments/assets/0f3d3124-32dd-417e-8fdc-599b6b4ba53a" />
 
+<img width="797" height="922" alt="Teste 1" src="https://github.com/user-attachments/assets/566b547a-e26d-4f40-8bee-8fa96269e7ac" />
+
+<img width="788" height="944" alt="Teste 2" src="https://github.com/user-attachments/assets/d58c15ea-f80a-4d8c-a554-072de092959f" />
+
+<img width="919" height="898" alt="Teste 3" src="https://github.com/user-attachments/assets/cedc6674-caec-40ed-8368-025390cff9eb" />
+
+<img width="868" height="898" alt="Teste 4" src="https://github.com/user-attachments/assets/cb8927a0-2016-48e8-bf27-cf521601dedd" />
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## 📄 Licença
 

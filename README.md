@@ -154,15 +154,7 @@ Também é possível usar provedores em nuvem, como OpenAI ou Groq, editando as 
 
 <img width="669" height="521" alt="Teste 2a" src="https://github.com/user-attachments/assets/9b9d5d8b-1b52-4d01-b021-fcf1efd7ccb1" />
 
-<img width="620" height="491" alt="Teste 2b" src="https://github.com/user-attachments/assets/926a7efd-98c0-439c-ad9a-c28c15597ae6" />
 
-<img width="614" height="598" alt="Teste 2c" src="https://github.com/user-attachments/assets/63d71a3b-6f7a-4aea-b283-0cd187741236" />
-
-<img width="676" height="689" alt="Teste 1" src="https://github.com/user-attachments/assets/1ee59b8e-255a-4c02-9482-e8879a1adfee" />
-
-<img width="672" height="596" alt="Teste 3" src="https://github.com/user-attachments/assets/ad1575c4-ed6c-4a11-82a8-c5e00a3c3366" />
-
-<img width="674" height="681" alt="Teste 4" src="https://github.com/user-attachments/assets/60c2e49b-e12f-468c-8c25-69d50807ffc0" />
 
 ## 📄 Licença
 
